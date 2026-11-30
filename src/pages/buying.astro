@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const paths = [
+  {
+    title: 'First home',
+    text: 'Down payment source, closing costs, and whether default insurance is likely. A pre-approval is a planning tool. It is not a guarantee.',
+  },
+  {
+    title: 'Move-up purchase',
+    text: 'Selling and buying can overlap. Porting, bridge timing, and the firm condition date all belong in the first conversation.',
+  },
+  {
+    title: 'Rental or a second home',
+    text: 'Lenders read rental income differently from employment income. We look at which guidelines actually fit before you rely on a rent estimate.',
+  },
+  {
+    title: 'Purchase plus improvements',
+    text: 'Some purchases include repairs. The lender, the insurer, and the contractor quotes have to agree on what is being financed.',
+  },
+];
+---
+
+<Layout
+  title="Buying a Home in Windsor-Essex"
+  description={`Home purchase guidance from ${site.agent.licensedName}, ${site.agent.approvedTitle} (FSRA #${site.agent.licenceNumber}) at ${site.brokerage.authorizedName}`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Buying</p>
+      <h1>Get the financing conversation done before the offer</h1>
+      <p class="lead">
+        Purchases in Windsor-Essex move on conditions and dates. Given helps you see what a lender
+        will need, then arranges the mortgage through {site.brokerage.shortName}.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={site.bookingUrl} rel="noopener noreferrer" target="_blank"
+          >Book a Meeting</a
+        >
+        <a class="btn btn-navy" href="/calculators/affordability/">Estimate a range</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose-block">
+        <h2>What a purchase file usually needs</h2>
+        <p>
+          Credit, income documents, the down payment trail, and the property itself. Given’s job is
+          to put those pieces in an order a lender can underwrite, and to tell you early if
+          something will slow the file down.
+        </p>
+        <p>
+          He arranges mortgages with financial institutions and lenders approved under the National
+          Housing Act. Private mortgages are outside a Mortgage Agent Level 1 licence.
+        </p>
+        <p class="note">
+          Any payment or rate discussed before a lender commitment is an illustration. Approval
+          depends on the full application.
+        </p>
+      </div>
+      <div class="card-grid">
+        {
+          paths.map((path) => (
+            <article class="card">
+              <h3>{path.title}</h3>
+              <p>{path.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="self-employed">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Self-employed</p>
+        <h2 class="section-title">Business income needs a cleaner story</h2>
+        <p class="section-lead">
+          Notices of assessment, financial statements, and deposits do not always say the same
+          thing. Lenders pick a method. The preparation is matching that method before the
+          application goes in.
+        </p>
+      </div>
+      <div id="new-to-canada">
+        <p class="eyebrow">New to Canada</p>
+        <h2 class="section-title">A short Canadian credit file is a real constraint</h2>
+        <p class="section-lead">
+          Some lenders have newcomer programs. They still have down payment, income, and
+          documentation rules. Given will say when a program fits and when it does not.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Planning a purchase in Windsor-Essex?"
+    text="Bring the rough price, the down payment, and your timing. We will map the documents and the next step."
+  />
+</Layout>

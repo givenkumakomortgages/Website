@@ -1,0 +1,74 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+
+const {
+  heading = 'Ready to talk through your mortgage?',
+  text = 'Book a meeting. No obligation — a clear next step for a purchase, renewal, refinance, or equity question.',
+} = Astro.props;
+---
+
+<section class="cta-band section">
+  <div class="wrap cta-inner reveal">
+    <div>
+      <h2>{heading}</h2>
+      <p>{text}</p>
+      <p class="cta-compliance">
+        {site.agent.licensedName}, {site.agent.approvedTitle} · {site.brokerage.authorizedName} (FSRA #{site.brokerage.licenceNumber})
+      </p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href={site.bookingUrl} rel="noopener noreferrer" target="_blank"
+        >Book a Meeting</a
+      >
+      <a class="btn btn-outline" href={site.applyUrl} rel="noopener noreferrer" target="_blank"
+        >Apply Online</a
+      >
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    padding-top: 0;
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    border-radius: calc(var(--radius-md) + 4px);
+    background:
+      linear-gradient(135deg, var(--mpfg-blue-deep), var(--mpfg-blue) 55%, #0a5fad),
+      var(--mpfg-blue);
+    color: var(--white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  h2 {
+    color: var(--white);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    max-width: 18ch;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    margin: 0;
+    max-width: 42ch;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .cta-compliance {
+    margin-top: 0.85rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+</style>

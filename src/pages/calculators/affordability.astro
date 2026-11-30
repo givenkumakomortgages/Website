@@ -1,0 +1,189 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../data/site';
+---
+
+<Layout
+  title="Home Affordability Calculator"
+  description={`A rough purchase-price sketch using common debt-service ratios. Not a pre-approval from ${site.agent.licensedName}.`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Calculator</p>
+      <h1>What price is even in range?</h1>
+      <p class="lead">
+        This uses 39% of gross income for housing and 44% for housing plus other debts. Lenders
+        also stress-test the rate, and many files qualify for less than this sketch.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap calc-grid">
+      <form id="afford-form" class="calc-form">
+        <label>
+          Gross household income (per year)
+          <input name="income" type="number" inputmode="decimal" min="0" step="1000" value="120000" required />
+        </label>
+        <label>
+          Other monthly debt payments
+          <input name="debts" type="number" inputmode="decimal" min="0" step="50" value="400" required />
+        </label>
+        <label>
+          Down payment
+          <input name="down" type="number" inputmode="decimal" min="0" step="1000" value="60000" required />
+        </label>
+        <label>
+          Estimated property tax (per year)
+          <input name="tax" type="number" inputmode="decimal" min="0" step="100" value="4500" required />
+        </label>
+        <label>
+          Estimated heat (per month)
+          <input name="heat" type="number" inputmode="decimal" min="0" step="25" value="150" required />
+        </label>
+        <label>
+          Interest rate used for the sketch (%)
+          <input name="rate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="4.5" required />
+        </label>
+        <label>
+          Amortization (years)
+          <input name="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="25" required />
+        </label>
+        <button class="btn btn-navy" type="submit">Estimate</button>
+        <p id="afford-error" class="form-error" hidden></p>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <p class="result-label">Illustrated purchase price</p>
+        <p id="afford-price" class="result-figure">—</p>
+        <p id="afford-detail" class="result-detail"></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="note">
+        Default insurance, condo fees, and the federal stress test are not applied. A result here is not a pre-approval from {site.agent.licensedName} or {site.brokerage.authorizedName} Down payments under 20% usually need mortgage default insurance, which changes the mortgage amount.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Use this as a starting sketch"
+    text="Book a meeting if you want the number checked against how lenders actually qualify a file."
+  />
+</Layout>
+
+<script>
+  import { estimateAffordability, formatCad, formatCadExact } from '../../lib/mortgage';
+
+  const form = document.querySelector<HTMLFormElement>('#afford-form');
+  const price = document.querySelector('#afford-price');
+  const detail = document.querySelector('#afford-detail');
+  const error = document.querySelector('#afford-error');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form || !price || !detail || !error) return;
+    const data = new FormData(form);
+    const income = Number(data.get('income'));
+    const debts = Number(data.get('debts'));
+    const down = Number(data.get('down'));
+    const tax = Number(data.get('tax'));
+    const heat = Number(data.get('heat'));
+    const rate = Number(data.get('rate'));
+    const years = Number(data.get('years'));
+    const values = [income, debts, down, tax, heat, rate, years];
+
+    if (values.some((value) => !Number.isFinite(value) || value < 0) || rate > 20 || years < 1 || years > 30 || income <= 0) {
+      error.hidden = false;
+      error.textContent = 'Check the amounts. Income has to be above zero, the rate has to be 0–20%, and the amortization 1–30 years.';
+      return;
+    }
+
+    error.hidden = true;
+    const result = estimateAffordability({
+      annualIncome: income,
+      monthlyDebts: debts,
+      downPayment: down,
+      annualTax: tax,
+      monthlyHeat: heat,
+      annualPercent: rate,
+      years,
+    });
+    price.textContent = formatCad(result.maxPrice);
+    detail.textContent = `About ${formatCad(result.mortgage)} of mortgage and ${formatCadExact(result.payment)} a month for principal and interest, before the stress test.`;
+  });
+</script>
+
+<style>
+  .calc-grid {
+    display: grid;
+    grid-template-columns: minmax(16rem, 24rem) 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .calc-form,
+  .calc-result {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+  }
+
+  .calc-form {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--mpfg-blue-deep);
+  }
+
+  input {
+    min-height: 2.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .result-label {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mpfg-blue-soft);
+    margin: 0;
+  }
+
+  .result-figure {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: var(--mpfg-blue-deep);
+    margin: 0.25rem 0;
+  }
+
+  .result-detail {
+    color: var(--ink-muted);
+  }
+
+  .form-error {
+    color: #8a2b2b;
+    margin: 0;
+  }
+
+  @media (max-width: 800px) {
+    .calc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../data/site';
+import { clusterLabel, type BlogPost } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => {
+    return !data.draft && data.publishDate.getTime() <= Date.now();
+  });
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <article class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">{clusterLabel(post.data.cluster)}</p>
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        {
+          post.data.publishDate.toLocaleDateString('en-CA', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })
+        }
+        · {site.agent.licensedName}, {site.agent.approvedTitle}
+      </p>
+      <div class="prose">
+        <Content />
+      </div>
+      <p class="note">
+        This note is general information. It is not a commitment to a rate, product, or approval. {site.agent.licensedName} arranges mortgages through {site.brokerage.authorizedName} (FSRA #{site.brokerage.licenceNumber}).
+      </p>
+    </div>
+  </article>
+  <CtaBand
+    heading="Want this applied to your numbers?"
+    text="Book a meeting and we will separate what is general from what matters on your file."
+  />
+</Layout>
+
+<style>
+  .narrow {
+    max-width: 720px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: var(--mpfg-blue-deep);
+  }
+
+  .meta {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+  }
+
+  .prose :global(h2) {
+    color: var(--mpfg-blue-deep);
+    font-size: 1.4rem;
+    margin-top: 1.75rem;
+  }
+
+  .prose :global(ul) {
+    padding-left: 1.25rem;
+    margin: 0.85rem 0 1.25rem;
+    color: var(--ink-muted);
+  }
+
+  .prose :global(a) {
+    font-weight: 600;
+  }
+</style>

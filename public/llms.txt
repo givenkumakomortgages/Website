@@ -1,0 +1,26 @@
+# Given Kumako — residential mortgages
+
+> Given Kumako is a Mortgage Agent Level 1 (FSRA #M26001144) sponsored by Mortgage Powered Financial Group Inc. (FSRA #13720). He arranges residential mortgages for homeowners in Windsor-Essex and elsewhere in Ontario. This website is not a separate brokerage.
+
+Given does not place private mortgages. Rates and approval come from the lender. Calculators on the site are illustrations using Canadian semi-annual compounding.
+
+- Phone: 226-975-0636
+- Email: gkumako@mortgagesuite.ca
+- Office: 4510 Rhodes Drive, Unit 410, Windsor, ON N8W 5K5 (Mortgage Suite)
+- Book: https://book.mortgagesuite.ca/#/givenkumako
+- Apply: https://apply.mortgageboss.ca/MI/given-kumako
+
+## Pages
+
+- [Home](https://givenmortgages.ca/)
+- [Buying](https://givenmortgages.ca/buying/)
+- [Renewals](https://givenmortgages.ca/renewals/)
+- [Refinancing](https://givenmortgages.ca/refinancing/)
+- [Home equity](https://givenmortgages.ca/home-equity/)
+- [Tools](https://givenmortgages.ca/tools/)
+- [Payment calculator](https://givenmortgages.ca/calculators/payment/)
+- [Affordability calculator](https://givenmortgages.ca/calculators/affordability/)
+- [About](https://givenmortgages.ca/about/)
+- [Contact](https://givenmortgages.ca/contact/)
+- [Blog](https://givenmortgages.ca/blog/)
+- [Privacy](https://givenmortgages.ca/privacy-policy/)

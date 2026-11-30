@@ -1,0 +1,21 @@
+{
+  "name": "given-mortgages",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "package:canspace": "npm run build && rm -f givenmortgages-canspace.zip && (cd dist && zip -r -q ../givenmortgages-canspace.zip .)"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.2",
+    "astro": "^7.4.0"
+  }
+}
