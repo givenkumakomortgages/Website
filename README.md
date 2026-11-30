@@ -22,19 +22,11 @@ The build is static HTML in `dist/`.
 
 ## Publish
 
-```bash
-npm install
-npm run dev
-npm run build
-```
+Production hosting is the existing Vercel project [given-s-heros/website](https://vercel.com/given-s-heros/website). Pushes to `main` deploy when that project is connected to [github.com/givenkumakomortgages/Website](https://github.com/givenkumakomortgages/Website).
 
-Production hosting is the existing Vercel project [given-s-heros/website](https://vercel.com/given-s-heros/website).
+Attach `givenmortgages.ca` in the project domain settings: [vercel.com/given-s-heros/website/settings/domains](https://vercel.com/given-s-heros/website/settings/domains). Point `www` at the apex from that same page.
 
-Pushes to `main` deploy when that project is connected to [github.com/givenkumakomortgages/Website](https://github.com/givenkumakomortgages/Website).
-
-The custom domain `givenmortgages.ca` is attached in the Vercel project domain settings: [vercel.com/given-s-heros/website/settings/domains](https://vercel.com/given-s-heros/website/settings/domains). The `www` host redirects to the apex there.
-
-The domain registration stays at CanSpace. DNS records are added in the CanSpace DNS zone for `givenmortgages.ca`. Those records are the ones Vercel shows on that domains page.
+The domain registration stays at CanSpace. Add the DNS records Vercel shows on that domains page to the CanSpace DNS zone for `givenmortgages.ca`.
 
 ## Contact details used on the site
 
