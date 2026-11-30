@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { featuredTools, site } from '../data/site';
+---
+
+<Layout
+  title="Mortgage Tools"
+  description={`Payment and affordability calculators, application, and booking links from ${site.agent.licensedName}, ${site.agent.approvedTitle}.`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Tools</p>
+      <h1>Estimates, then a real conversation</h1>
+      <p class="lead">
+        Use the calculators to get oriented. Rates on the brokerage board are samples. Your rate,
+        if you are approved, comes from a lender looking at the full file.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={site.applyUrl} rel="noopener noreferrer" target="_blank"
+          >Start application</a
+        >
+        <a class="btn btn-navy" href={site.bookingUrl} rel="noopener noreferrer" target="_blank"
+          >Book a Meeting</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="tool-list">
+        {
+          featuredTools.map((tool) => (
+            <li class="tool-row">
+              <div>
+                <h2>{tool.title}</h2>
+                <p>{tool.text}</p>
+              </div>
+              <a
+                class="btn btn-navy"
+                href={tool.href}
+                rel={tool.external ? 'noopener noreferrer' : undefined}
+                target={tool.external ? '_blank' : undefined}
+              >
+                {tool.external ? 'Open' : 'Use tool'}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note">
+        {site.agent.licensedName}, {site.agent.approvedTitle} (FSRA #{site.agent.licenceNumber}) · {site.brokerage.authorizedName} (FSRA #{site.brokerage.licenceNumber}). Calculators on this site use Canadian semi-annual compounding and do not include taxes, insurance premiums, or the stress test unless a field asks for them. They do not guarantee a rate or an approval.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .tool-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tool-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tool-row h2 {
+    margin: 0 0 0.35rem;
+    color: var(--mpfg-blue-deep);
+    font-size: 1.25rem;
+  }
+
+  .tool-row p {
+    margin: 0;
+    max-width: 40rem;
+    color: var(--ink-muted);
+  }
+</style>

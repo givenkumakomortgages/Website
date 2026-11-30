@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const checks = [
+  {
+    title: 'The renewal letter',
+    text: 'Rate, term, and whether the payment includes anything new. A lower rate with a longer amortization can still cost more.',
+  },
+  {
+    title: 'Staying versus switching',
+    text: 'Switching lenders at renewal can be straightforward when the mortgage is in good standing. It is not free of conditions.',
+  },
+  {
+    title: 'Penalty if you break early',
+    text: 'If the term is not actually up, the penalty can erase the reason to move. We look at that number before recommending a change.',
+  },
+  {
+    title: 'What changed in the household',
+    text: 'Income, debts, or a plan to move soon can matter more than a tenth of a percent.',
+  },
+];
+---
+
+<Layout
+  title="Mortgage Renewals"
+  description={`Mortgage renewal guidance in Windsor-Essex from ${site.agent.licensedName}, ${site.agent.approvedTitle} at ${site.brokerage.authorizedName}`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Renewals</p>
+      <h1>Read the renewal offer before you sign it</h1>
+      <p class="lead">
+        Lenders send a renewal because the term is ending. It is one option. Given compares it with
+        what other institutional lenders will consider for your file.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">What to put on the table</h2>
+      <p class="section-lead">
+        Start four months out if you can. A month is still workable. The week of maturity is a poor
+        time to discover a document is missing.
+      </p>
+      <ul class="check-list">
+        {
+          checks.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note">
+        {site.agent.licensedName} does not guarantee a lower payment. Some files are best left with
+        the current lender. That is a useful answer.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Renewal coming up?"
+    text="Send the date and the offer you received. We will tell you what is worth comparing."
+  />
+</Layout>

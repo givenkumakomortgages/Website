@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="Mortgage Refinancing"
+  description={`Refinance guidance from ${site.agent.licensedName}, ${site.agent.approvedTitle} (FSRA #${site.agent.licenceNumber}) in Windsor-Essex.`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Refinancing</p>
+      <h1>Refinance when the reason is specific</h1>
+      <p class="lead">
+        A refinance replaces the current mortgage, often to change the payment, the term, or to
+        take equity out. It is a new application. The current lender’s penalty, if any, is part of
+        the math.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap card-grid">
+      <article class="card">
+        <h3>Debt spread across cards and loans</h3>
+        <p>
+          Rolling other debts into a mortgage can lower the monthly outflow and raise the total
+          interest if the amortization gets longer. Both numbers belong in the decision.
+        </p>
+      </article>
+      <article class="card">
+        <h3>A rate that no longer fits</h3>
+        <p>
+          Breaking a term to chase a lower rate only works when the penalty and the new term still
+          leave you ahead for as long as you will keep the mortgage.
+        </p>
+      </article>
+      <article class="card">
+        <h3>A renovation or a family change</h3>
+        <p>
+          Equity can fund a project or a buyout. The lender will want the purpose, the equity, and
+          proof you can carry the new payment, including the stress test.
+        </p>
+      </article>
+      <article class="card">
+        <h3>When a refinance is the wrong tool</h3>
+        <p>
+          A small balance, a large penalty, or a move in the next year can make a refinance a poor
+          fit. A renewal or a home equity line may be the cleaner conversation.
+          <a href="/home-equity/">See home equity options.</a>
+        </p>
+      </article>
+    </div>
+    <div class="wrap">
+      <p class="note">
+        Refinances Given arranges are with financial institutions and NHA-approved lenders. He will
+        not present a private mortgage as something he can place.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Thinking about refinancing?"
+    text="Bring the current balance, rate, maturity date, and what you want the new mortgage to do."
+  />
+</Layout>

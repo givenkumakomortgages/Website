@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="About Given Kumako"
+  description={`${site.agent.licensedName}, ${site.agent.approvedTitle} (FSRA #${site.agent.licenceNumber}), arranges residential mortgages through ${site.brokerage.authorizedName} in Windsor.`}
+>
+  <section class="page-hero">
+    <div class="wrap about-hero">
+      <img
+        src={site.agent.portrait}
+        alt={`${site.agent.licensedName}, ${site.agent.approvedTitle}`}
+        width="720"
+        height="720"
+      />
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>{site.agent.licensedName}</h1>
+        <p class="lead">
+          {site.agent.approvedTitle} helping people in Windsor-Essex buy, renew, and refinance a
+          home through {site.brokerage.authorizedName}
+        </p>
+        <p class="quote">“{site.quote}”</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose-block">
+        <h2>Background</h2>
+        <p>
+          Given is a client-focused mortgage agent. No two files are the same, so he starts with
+          the household’s goals, income, and timeline before talking about a product. The aim is a
+          process that is plain, documented, and free of surprises that could have been named at
+          the start.
+        </p>
+        <p>
+          He came to this work from Windsor banking, including branch advisory roles and a mobile
+          mortgage role, and studied business administration and finance at St. Clair College. That
+          is useful when a pay stub, a notice of assessment, or a renewal letter needs to be read
+          the way a lender will read it.
+        </p>
+        <h2>What clients can expect</h2>
+        <ul>
+          <li>A straight discussion of options and trade-offs</li>
+          <li>Access to institutional lenders through {site.brokerage.shortName}, not a single bank</li>
+          <li>Honesty when a file is outside what a Mortgage Agent Level 1 can arrange</li>
+          <li>No promise of a rate or an approval — those decisions sit with the lender</li>
+        </ul>
+      </div>
+      <aside class="card">
+        <h2>Licensing &amp; sponsorship</h2>
+        <ul class="licence-list">
+          <li>Licensed name: {site.agent.licensedName}</li>
+          <li>Approved title: {site.agent.approvedTitle}</li>
+          <li>Individual licence: FSRA #{site.agent.licenceNumber}</li>
+          <li>Sponsoring brokerage: {site.brokerage.authorizedName}</li>
+          <li>Brokerage licence: FSRA #{site.brokerage.licenceNumber}</li>
+          <li>Windsor office: {site.brokerage.windsorOffice}</li>
+        </ul>
+        <p>
+          Public materials identify the agent and the sponsoring brokerage, as FSRA mortgage
+          advertising rules require. This site is not a separate licensed brokerage. Level 1 agents
+          arrange mortgages with financial institutions and NHA-approved lenders. Private mortgages
+          are outside that licence.
+        </p>
+        <p>
+          <a href={site.brokerage.teamProfile} rel="noopener noreferrer" target="_blank">MPFG profile</a>
+          ·
+          <a href={site.agent.fsraProfileUrl} rel="noopener noreferrer" target="_blank">FSRA consumer resources</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand heading="Let's look at the file" text="Call, email, or book a time. Bring whatever you already have — a renewal letter is enough to start." />
+</Layout>
+
+<style>
+  .about-hero {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .about-hero img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: var(--radius-md);
+  }
+
+  .quote {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--mpfg-blue-deep);
+  }
+
+  .licence-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+  }
+
+  aside h2 {
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: 700px) {
+    .about-hero {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

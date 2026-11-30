@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="Home Equity and HELOCs"
+  description={`Home equity and HELOC guidance from ${site.agent.licensedName}, ${site.agent.approvedTitle} at ${site.brokerage.authorizedName} in Windsor.`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Home equity</p>
+      <h1>Equity is borrowing, even when the rate looks friendly</h1>
+      <p class="lead">
+        A home equity line of credit or a second-position product from a financial institution can
+        be flexible. It can also grow quietly. Given walks through the limit, the payment, and what
+        happens if rates move.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose-block">
+        <h2>Questions worth answering first</h2>
+        <ul>
+          <li>Is this a one-time amount, or money you expect to draw and repay more than once?</li>
+          <li>Does the existing mortgage allow a line behind it, or does the whole charge need to change?</li>
+          <li>What is the house worth in a lender appraisal, not only in a neighbourhood sale?</li>
+          <li>If the payment rises, does the household still qualify under the stress test?</li>
+        </ul>
+        <p>
+          A refinance and a HELOC solve different problems. If you already know you want a fixed
+          payment and a closed term, start with
+          <a href="/refinancing/">refinancing</a>.
+        </p>
+        <p class="note">
+          Product availability depends on the lender and on qualification. A conversation is not an
+          approval, and a quoted limit is not a commitment.
+        </p>
+      </div>
+      <aside class="card">
+        <h3>Windsor office</h3>
+        <p>
+          {site.brokerage.windsorOffice}<br />
+          Home of Mortgage Suite, part of {site.brokerage.authorizedName}
+        </p>
+        <p>
+          <a href={site.agent.phoneHref}>{site.agent.phone}</a><br />
+          <a href={site.agent.emailHref}>{site.agent.email}</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Want a second look at the equity?"
+    text="Bring the latest mortgage statement. We will separate what you can access from what is sensible to access."
+  />
+</Layout>

@@ -1,0 +1,538 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { getPublishedPosts, postUrl, clusterLabel } from '../lib/blog';
+
+const pillars = [
+  {
+    href: '/buying/',
+    title: 'Buying a home',
+    text: 'First homes, move-up purchases, and pre-approvals for buyers in Windsor-Essex. We sort documents and lender fit before you write an offer.',
+    image: '/images/buying-home.jpg',
+    alt: 'A detached home with a front porch and lawn',
+  },
+  {
+    href: '/renewals/',
+    title: 'Renewals',
+    text: 'Compare a lender’s renewal offer with other options before the term ends. The letter in the mail is a starting point, not the only path.',
+    image: '/images/renewal-home.jpg',
+    alt: 'A suburban house on a quiet street',
+  },
+  {
+    href: '/home-equity/',
+    title: 'Refinancing & equity',
+    text: 'Restructure a mortgage or look at a home equity line when the goal is debt, renovations, or a rental — and the payment still fits.',
+    image: '/images/equity-home.jpg',
+    alt: 'A bright living room in a home',
+  },
+];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Consultation',
+    text: 'Share the goal, the property, and the timeline. We name what a lender will actually ask for.',
+  },
+  {
+    n: '02',
+    title: 'Structure',
+    text: 'Income, credit, down payment or equity, and the property are lined up so the file is easy to read.',
+  },
+  {
+    n: '03',
+    title: 'Lender match',
+    text: 'Through MPFG, the file is shown to financial institutions and NHA-approved lenders that fit a Level 1 mortgage.',
+  },
+  {
+    n: '04',
+    title: 'Close',
+    text: 'Support through conditions, the commitment, and funding, so you know what happens next.',
+  },
+];
+
+const situations = [
+  {
+    href: '/buying/',
+    title: 'First-time buyers',
+    text: 'Down payment, insurance, and the stress test, explained before you tour homes.',
+  },
+  {
+    href: '/buying/#self-employed',
+    title: 'Self-employed',
+    text: 'How to present business income so a lender can underwrite it.',
+  },
+  {
+    href: '/buying/#new-to-canada',
+    title: 'New to Canada',
+    text: 'Credit history here is short. Some lenders still have a path. It is not automatic.',
+  },
+  {
+    href: '/renewals/',
+    title: 'A higher renewal payment',
+    text: 'What to compare before you sign the offer sitting on the kitchen table.',
+  },
+];
+
+const posts = (await getPublishedPosts()).slice(0, 3);
+---
+
+<Layout
+  title="Residential Mortgages in Windsor"
+  description={`${site.agent.licensedName}, ${site.agent.approvedTitle} (FSRA #${site.agent.licenceNumber}) with ${site.brokerage.authorizedName} (FSRA #${site.brokerage.licenceNumber}). Home purchases, renewals, refinances, and equity options in ${site.region}.`}
+>
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <img src="/images/hero-home.jpg" alt="" width="2000" height="1333" />
+    </div>
+    <div class="hero-veil"></div>
+    <div class="wrap hero-copy">
+      <p class="eyebrow reveal">Mortgage Powered Financial Group</p>
+      <h1 class="reveal reveal-delay-1">
+        <span class="brand-line">{site.agent.licensedName}</span>
+        <span class="sub-line">Residential mortgages for homeowners in Windsor-Essex</span>
+      </h1>
+      <p class="hero-lead reveal reveal-delay-2">
+        Clear guidance for purchases, renewals, refinances, and home equity — arranged through {site.brokerage.authorizedName} {site.quote}
+      </p>
+      <div class="cta-row reveal reveal-delay-3">
+        <a class="btn btn-gold" href={site.bookingUrl} rel="noopener noreferrer" target="_blank"
+          >Book a Meeting</a
+        >
+        <a class="btn btn-outline" href={site.applyUrl} rel="noopener noreferrer" target="_blank"
+          >Apply Now</a
+        >
+      </div>
+      <p class="hero-compliance reveal reveal-delay-3">
+        {site.agent.licensedName}, {site.agent.approvedTitle} · FSRA #{site.agent.licenceNumber} · {site.brokerage.authorizedName} · FSRA #{site.brokerage.licenceNumber}
+      </p>
+    </div>
+  </section>
+
+  <section class="section focus">
+    <div class="wrap">
+      <p class="eyebrow">Focus</p>
+      <h2 class="section-title">A mortgage that fits the house and the household</h2>
+      <p class="section-lead">
+        Given works with people buying or refinancing a home in Windsor-Essex. The conversation
+        starts with your numbers, not a headline rate.
+      </p>
+
+      <div class="pillar-list">
+        {
+          pillars.map((pillar, index) => (
+            <a class={`pillar reveal reveal-delay-${(index % 3) + 1}`} href={pillar.href}>
+              <div class="pillar-image">
+                <img src={pillar.image} alt={pillar.alt} width="800" height="520" loading="lazy" />
+              </div>
+              <div class="pillar-copy">
+                <h3>{pillar.title}</h3>
+                <p>{pillar.text}</p>
+                <span class="pillar-link">Explore options</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section situations">
+    <div class="wrap">
+      <p class="eyebrow">Common files</p>
+      <h2 class="section-title">Where people usually start</h2>
+      <div class="card-grid">
+        {
+          situations.map((item) => (
+            <a class="card situation" href={item.href}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section process">
+    <div class="wrap process-grid">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 class="section-title">One relationship. More than one lender.</h2>
+        <p class="section-lead">
+          As a {site.agent.approvedTitle} with {site.brokerage.shortName}, Given arranges mortgages
+          with financial institutions and lenders approved under the National Housing Act. He does
+          not place private mortgages. If a file needs a licence class he does not hold, he will say
+          so.
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((step) => (
+            <li class="reveal">
+              <span class="step-n">{step.n}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section why">
+    <div class="wrap why-grid">
+      <figure class="why-photo reveal">
+        <img
+          src={site.agent.portrait}
+          alt={`${site.agent.licensedName}, ${site.agent.approvedTitle}`}
+          width="900"
+          height="900"
+          loading="lazy"
+        />
+      </figure>
+      <div>
+        <p class="eyebrow">Why work with Given</p>
+        <h2 class="section-title">Banking experience, now on your side of the table</h2>
+        <p class="section-lead">
+          Given came to mortgage brokering from Windsor banking, including branch advisory work and
+          a mobile mortgage role. He studied business administration and finance at St. Clair
+          College. Clients get a plain explanation of the trade-offs, then a file built for the
+          lender that fits.
+        </p>
+        <ul class="licence-list">
+          <li>
+            <strong>{site.agent.licensedName}</strong> — {site.agent.approvedTitle}
+          </li>
+          <li>Individual FSRA licence #{site.agent.licenceNumber}</li>
+          <li>
+            {site.brokerage.authorizedName} · Brokerage FSRA #{site.brokerage.licenceNumber}
+          </li>
+          <li>Windsor office at Mortgage Suite, {site.brokerage.windsorOffice}</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-navy" href="/about/">About Given</a>
+          <a class="btn btn-gold" href={site.agent.phoneHref}>Call {site.agent.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="section notes">
+        <div class="wrap">
+          <p class="eyebrow">From the notebook</p>
+          <h2 class="section-title">Recent notes for borrowers</h2>
+          <ul class="post-teasers">
+            {posts.map((post) => (
+              <li>
+                <a href={postUrl(post.id)}>
+                  <span>
+                    {post.data.publishDate.toLocaleDateString('en-CA', {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                    })}
+                    · {clusterLabel(post.data.cluster)}
+                  </span>
+                  <strong>{post.data.title}</strong>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="text-link" href="/blog/">All articles</a>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(92vh, 760px);
+    display: grid;
+    align-items: end;
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  .hero-media,
+  .hero-veil {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: ken-burns 18s ease-out forwards;
+  }
+
+  .hero-veil {
+    background:
+      linear-gradient(180deg, rgba(3, 30, 58, 0.35) 0%, rgba(3, 30, 58, 0.55) 40%, rgba(3, 30, 58, 0.92) 100%),
+      linear-gradient(90deg, rgba(7, 69, 132, 0.55), transparent 60%);
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: clamp(5rem, 12vh, 7rem) 0 clamp(2.75rem, 6vh, 4rem);
+    max-width: 46rem;
+  }
+
+  .brand-line {
+    display: block;
+    font-size: clamp(2.8rem, 7vw, 4.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    margin-bottom: 0.55rem;
+  }
+
+  .sub-line {
+    display: block;
+    font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+    font-weight: 600;
+    color: var(--mpfg-gold);
+    max-width: 28ch;
+    line-height: 1.25;
+  }
+
+  .hero-lead {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.12rem;
+    max-width: 40rem;
+    margin-top: 1.1rem;
+  }
+
+  .hero-compliance {
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .pillar-list {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .pillar {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--white);
+    border: 1px solid var(--line);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .pillar:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+    color: inherit;
+  }
+
+  .pillar-image {
+    min-height: 220px;
+    overflow: hidden;
+  }
+
+  .pillar-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .pillar:hover .pillar-image img {
+    transform: scale(1.04);
+  }
+
+  .pillar-copy {
+    padding: clamp(1.4rem, 3vw, 2rem);
+    display: grid;
+    align-content: center;
+  }
+
+  .pillar h3 {
+    font-size: 1.45rem;
+    color: var(--mpfg-blue-deep);
+    margin-bottom: 0.4rem;
+  }
+
+  .pillar p {
+    color: var(--ink-muted);
+    margin-bottom: 0.85rem;
+  }
+
+  .pillar-link {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--mpfg-blue);
+  }
+
+  .situations {
+    padding-top: 0;
+  }
+
+  .situation {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .situation:hover h3 {
+    color: var(--mpfg-blue);
+  }
+
+  .process {
+    background:
+      linear-gradient(180deg, rgba(0, 88, 170, 0.05), transparent 40%),
+      var(--white);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .step-n {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--mpfg-gold-btn);
+    font-size: 1.1rem;
+  }
+
+  .steps h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+  }
+
+  .steps p {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .why-photo {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    background: #d5d3dc;
+  }
+
+  .why-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 18%;
+  }
+
+  .licence-list {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .licence-list strong {
+    color: var(--mpfg-blue-deep);
+  }
+
+  .notes {
+    padding-top: 0;
+  }
+
+  .post-teasers {
+    list-style: none;
+    margin: 1.5rem 0 1rem;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .post-teasers a {
+    display: grid;
+    gap: 0.2rem;
+    text-decoration: none;
+    color: inherit;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .post-teasers span {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mpfg-blue-soft);
+  }
+
+  .post-teasers strong {
+    font-family: var(--font-display);
+    color: var(--mpfg-blue-deep);
+  }
+
+  .post-teasers a:hover strong {
+    color: var(--mpfg-blue);
+  }
+
+  .text-link {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  @media (max-width: 800px) {
+    .pillar,
+    .process-grid,
+    .why-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="Contact"
+  description={`Book a meeting with ${site.agent.licensedName}, ${site.agent.approvedTitle}, in Windsor. ${site.agent.phone}.`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Book a meeting with Given</h1>
+      <p class="lead">
+        Pick a time, call, or email. The first conversation is about the property and the goal —
+        what a lender will need, and whether Given is the right person to arrange it.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={site.bookingUrl} rel="noopener noreferrer" target="_blank"
+          >Book a Meeting</a
+        >
+        <a class="btn btn-navy" href={site.applyUrl} rel="noopener noreferrer" target="_blank"
+          >Apply Online</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <article class="card">
+        <h2>{site.agent.licensedName}</h2>
+        <p>
+          {site.agent.approvedTitle}<br />
+          FSRA #{site.agent.licenceNumber}
+        </p>
+        <p>
+          {site.brokerage.authorizedName}<br />
+          FSRA Brokerage Licence #{site.brokerage.licenceNumber}
+        </p>
+        <ul>
+          <li><a href={site.agent.phoneHref}>{site.agent.phone}</a></li>
+          <li><a href={site.agent.emailHref}>{site.agent.email}</a></li>
+          <li><a href={site.agent.linkedIn} rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li>
+            <a href={site.agent.instagram} rel="noopener noreferrer" target="_blank">Instagram</a>
+          </li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Windsor office</h2>
+        <p>
+          Mortgage Suite<br />
+          {site.brokerage.windsorOffice}
+        </p>
+        <p>
+          <a href={site.brokerage.windsorMaps} rel="noopener noreferrer" target="_blank"
+            >Open in Google Maps</a
+          >
+        </p>
+        <p>
+          Brokerage head office: {site.brokerage.headOffice}
+        </p>
+        <p>
+          {site.agent.licensedName}, {site.agent.approvedTitle} · {site.brokerage.authorizedName} (FSRA #{site.brokerage.licenceNumber})
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .card h2 {
+    font-size: 1.35rem;
+  }
+
+  .card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  @media (max-width: 700px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

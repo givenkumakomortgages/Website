@@ -1,0 +1,246 @@
+---
+import { site, nav, complianceLine } from '../data/site';
+
+const pathname = Astro.url.pathname;
+---
+
+<div class="compliance-bar">
+  <div class="wrap compliance-inner">
+    <p>{complianceLine()}</p>
+    <a href={site.agent.fsraProfileUrl} rel="noopener noreferrer" target="_blank"
+      >Verify licences on FSRA</a
+    >
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label={`${site.agent.licensedName} home`}>
+      <span class="brand-name">{site.agent.licensedName}</span>
+      <span class="brand-meta">{site.agent.approvedTitle} · {site.brokerage.shortName}</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      data-nav-toggle
+    >
+      <span class="sr-only">Menu</span>
+      <span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" data-primary-nav>
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={
+                  item.href === '/'
+                    ? pathname === '/'
+                      ? 'page'
+                      : undefined
+                    : pathname.startsWith(item.href)
+                      ? 'page'
+                      : undefined
+                }
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        class="btn btn-gold header-cta"
+        href={site.bookingUrl}
+        rel="noopener noreferrer"
+        target="_blank">Book a Meeting</a
+      >
+    </nav>
+  </div>
+</header>
+
+<style>
+  .compliance-bar {
+    background: var(--mpfg-blue-deep);
+    color: rgba(255, 255, 255, 0.88);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+  }
+
+  .compliance-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding: 0.45rem 0;
+  }
+
+  .compliance-bar p {
+    margin: 0;
+  }
+
+  .compliance-bar a {
+    color: var(--mpfg-gold);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .compliance-bar a:hover {
+    color: #fff;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(247, 245, 239, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    display: grid;
+    text-decoration: none;
+    color: inherit;
+    line-height: 1.15;
+    flex: 0 0 auto;
+  }
+
+  .brand:hover {
+    color: inherit;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--mpfg-blue-deep);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-meta {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mpfg-blue-soft);
+  }
+
+  .primary-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .primary-nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.05rem;
+  }
+
+  .primary-nav a {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .primary-nav a[aria-current='page'],
+  .primary-nav a:hover {
+    color: var(--mpfg-blue);
+  }
+
+  .header-cta {
+    min-height: 2.6rem;
+    padding: 0.55rem 1.05rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .nav-toggle {
+    display: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    padding: 0.65rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    cursor: pointer;
+  }
+
+  .nav-toggle span:not(.sr-only) {
+    display: block;
+    height: 2px;
+    background: var(--mpfg-blue-deep);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 1080px) {
+    .nav-toggle {
+      display: flex;
+    }
+
+    .header-inner {
+      position: relative;
+    }
+
+    .primary-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+      padding: 1rem 1rem 1.25rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .primary-nav.is-open {
+      display: flex;
+    }
+
+    .primary-nav ul {
+      flex-direction: column;
+    }
+
+    .header-cta {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('[data-primary-nav]');
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>

@@ -1,0 +1,166 @@
+---
+import { site, nav } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">{site.agent.licensedName}</p>
+      <p class="footer-title">
+        {site.agent.approvedTitle} · FSRA #{site.agent.licenceNumber}
+      </p>
+      <p class="footer-brokerage">
+        Sponsored by <strong>{site.brokerage.authorizedName}</strong><br />
+        FSRA Brokerage Licence #{site.brokerage.licenceNumber}
+      </p>
+      <p class="footer-note">
+        Mortgage products are arranged through {site.brokerage.shortName}. Rates, terms, and approval
+        are subject to lender criteria and borrower qualification. This website is not a separate
+        licensed brokerage.
+      </p>
+    </div>
+
+    <div>
+      <p class="footer-heading">Explore</p>
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-heading">Contact</p>
+      <ul>
+        <li><a href={site.agent.phoneHref}>{site.agent.phone}</a></li>
+        <li><a href={site.agent.emailHref}>{site.agent.email}</a></li>
+        <li>{site.brokerage.windsorOffice}</li>
+        <li>{site.region}</li>
+        <li>
+          <a href={site.agent.linkedIn} rel="noopener noreferrer" target="_blank">LinkedIn</a>
+        </li>
+        <li>
+          <a href={site.agent.instagram} rel="noopener noreferrer" target="_blank">Instagram</a>
+        </li>
+        <li>
+          <a href={site.brokerage.website} rel="noopener noreferrer" target="_blank"
+            >{site.brokerage.shortName} website</a
+          >
+        </li>
+        <li>
+          <a href={site.brokerage.suiteWebsite} rel="noopener noreferrer" target="_blank"
+            >Mortgage Suite</a
+          >
+        </li>
+        <li>
+          <a href={site.agent.fsraProfileUrl} rel="noopener noreferrer" target="_blank"
+            >FSRA consumer resources</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>
+      © {new Date().getFullYear()} {site.agent.licensedName}. Advertising complies with FSRA mortgage industry public relations and advertising requirements. Materials are subject to brokerage review.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: linear-gradient(160deg, var(--mpfg-blue-deep) 0%, #042a52 55%, #031e3a 100%);
+    color: rgba(255, 255, 255, 0.86);
+    padding: 3.5rem 0 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--white);
+    margin: 0 0 0.35rem;
+  }
+
+  .footer-title,
+  .footer-brokerage,
+  .footer-note {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .footer-brokerage strong {
+    color: var(--mpfg-gold);
+    font-weight: 700;
+  }
+
+  .footer-note {
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 1rem;
+    max-width: 40ch;
+  }
+
+  .footer-heading {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mpfg-gold);
+    margin: 0 0 0.85rem;
+  }
+
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .site-footer a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+  }
+
+  .site-footer a:hover {
+    color: var(--mpfg-gold);
+  }
+
+  .footer-bottom {
+    padding-top: 1.25rem;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 800px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

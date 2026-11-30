@@ -1,0 +1,223 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../data/site';
+---
+
+<Layout
+  title="Mortgage Payment Calculator"
+  description={`Estimate a Canadian residential mortgage payment. An illustration from ${site.agent.licensedName}, not a lender quote.`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Calculator</p>
+      <h1>Payment estimate</h1>
+      <p class="lead">
+        Uses semi-annual compounding, the method Canadian fixed residential mortgages use. Taxes,
+        heating, and insurance are not included.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap calc-grid">
+      <form id="payment-form" class="calc-form">
+        <label>
+          Mortgage amount
+          <input name="principal" type="number" inputmode="decimal" min="1000" step="1000" value="400000" required />
+        </label>
+        <label>
+          Interest rate (% per year)
+          <input name="rate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="4.5" required />
+        </label>
+        <label>
+          Amortization (years)
+          <input name="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="25" required />
+        </label>
+        <button class="btn btn-navy" type="submit">Calculate</button>
+        <p id="payment-error" class="form-error" hidden></p>
+      </form>
+
+      <div class="calc-result" aria-live="polite">
+        <p class="result-label">Estimated monthly payment</p>
+        <p id="payment-monthly" class="result-figure">—</p>
+        <p id="payment-detail" class="result-detail"></p>
+        <div class="table-wrap">
+          <table id="payment-table" hidden>
+            <caption>Year-by-year illustration</caption>
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Principal</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Balance</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="note">
+        This is not a quote from a lender and not a commitment from {site.agent.licensedName} or {site.brokerage.authorizedName} Your contract rate, payment frequency, and approval are set by the lender.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand heading="Want this run against your actual file?" text="A calculator cannot see credit, income, or the property. A meeting can." />
+</Layout>
+
+<script>
+  import { formatCad, formatCadExact, monthlyPayment, yearlySchedule } from '../../lib/mortgage';
+
+  const form = document.querySelector<HTMLFormElement>('#payment-form');
+  const monthly = document.querySelector('#payment-monthly');
+  const detail = document.querySelector('#payment-detail');
+  const error = document.querySelector('#payment-error');
+  const table = document.querySelector<HTMLTableElement>('#payment-table');
+  const tbody = table?.querySelector('tbody');
+
+  function readNumber(data: FormData, name: string): number {
+    return Number(data.get(name));
+  }
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form || !monthly || !detail || !error || !table || !tbody) return;
+    const data = new FormData(form);
+    const principal = readNumber(data, 'principal');
+    const rate = readNumber(data, 'rate');
+    const years = readNumber(data, 'years');
+
+    if (!Number.isFinite(principal) || principal < 1000 || !Number.isFinite(rate) || rate < 0 || rate > 20 || !Number.isFinite(years) || years < 1 || years > 30) {
+      error.hidden = false;
+      error.textContent = 'Enter a mortgage of at least $1,000, a rate from 0 to 20%, and an amortization from 1 to 30 years.';
+      return;
+    }
+
+    error.hidden = true;
+    const payment = monthlyPayment(principal, rate, years);
+    const schedule = yearlySchedule(principal, rate, years);
+    const interest = schedule.reduce((sum, row) => sum + row.interest, 0);
+    monthly.textContent = formatCadExact(payment);
+    detail.textContent = `${formatCad(principal)} at ${rate.toFixed(2)}% over ${years} years. Illustrated interest is about ${formatCad(interest)}. Accelerated bi-weekly is often shown as half of this payment, every two weeks.`;
+
+    tbody.replaceChildren(
+      ...schedule.map((row) => {
+        const tr = document.createElement('tr');
+        for (const value of [String(row.year), formatCad(row.principal), formatCad(row.interest), formatCad(row.balance)]) {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          tr.append(cell);
+        }
+        return tr;
+      }),
+    );
+    table.hidden = false;
+  });
+</script>
+
+<style>
+  .calc-grid {
+    display: grid;
+    grid-template-columns: minmax(16rem, 22rem) 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .calc-form,
+  .calc-result {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+  }
+
+  .calc-form {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--mpfg-blue-deep);
+  }
+
+  input {
+    min-height: 2.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .result-label {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mpfg-blue-soft);
+    margin: 0;
+  }
+
+  .result-figure {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: var(--mpfg-blue-deep);
+    margin: 0.25rem 0;
+  }
+
+  .result-detail {
+    color: var(--ink-muted);
+  }
+
+  .form-error {
+    color: #8a2b2b;
+    margin: 0;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+  }
+
+  caption {
+    text-align: left;
+    font-weight: 700;
+    color: var(--mpfg-blue-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  th,
+  td {
+    text-align: right;
+    padding: 0.45rem 0.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+
+  @media (max-width: 800px) {
+    .calc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

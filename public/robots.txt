@@ -1,0 +1,13 @@
+# robots.txt for https://givenmortgages.ca
+
+User-agent: *
+Allow: /
+Disallow: /404/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://givenmortgages.ca/sitemap-index.xml

@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="Privacy Policy"
+  description={`How ${site.agent.licensedName} handles personal information collected through givenmortgages.ca.`}
+>
+  <section class="section">
+    <div class="wrap prose-block">
+      <p class="eyebrow">Privacy</p>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: November 30, 2026</p>
+      <p>
+        This website is operated by {site.agent.licensedName}, {site.agent.approvedTitle}, in connection with mortgage brokering activities carried on through {site.brokerage.authorizedName} (FSRA #{site.brokerage.licenceNumber}).
+      </p>
+      <h2>Information we collect</h2>
+      <p>
+        If you call, email, book a meeting, or start an application, we may collect your name,
+        contact details, and the information you choose to share about your financing. Online
+        applications and booking are handled on systems operated by the brokerage or its technology
+        providers, not stored in this website itself. The calculators on this site run in your
+        browser and do not send the numbers you enter to a server.
+      </p>
+      <h2>How information is used</h2>
+      <p>
+        Personal information is used to respond to you, assess whether a mortgage may be suitable,
+        and submit an application to a lender when you authorize that. We do not sell personal
+        information.
+      </p>
+      <h2>Sharing</h2>
+      <p>
+        Information may be shared with {site.brokerage.authorizedName}, lenders, default insurers,
+        and service providers as needed to arrange a mortgage and to meet legal duties.
+      </p>
+      <h2>Contact</h2>
+      <p>
+        Privacy questions: <a href={site.agent.emailHref}>{site.agent.email}</a> or
+        <a href={site.agent.phoneHref}>{site.agent.phone}</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  h1 {
+    color: var(--mpfg-blue-deep);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+  }
+
+  h2 {
+    margin-top: 1.75rem;
+  }
+</style>

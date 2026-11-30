@@ -1,0 +1,42 @@
+name: Deploy to CanSpace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Check FTP credentials
+        id: ftp
+        env:
+          FTP_PASSWORD: ${{ secrets.CANSPACE_FTP_PASSWORD }}
+        run: |
+          if [ -n "$FTP_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "CanSpace FTP secrets are not set. Built the site and skipped the upload."
+          fi
+
+      - name: Upload dist to CanSpace
+        if: steps.ftp.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.CANSPACE_FTP_SERVER }}
+          username: ${{ secrets.CANSPACE_FTP_USERNAME }}
+          password: ${{ secrets.CANSPACE_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./dist/
+          server-dir: ${{ secrets.CANSPACE_FTP_DIR }}
