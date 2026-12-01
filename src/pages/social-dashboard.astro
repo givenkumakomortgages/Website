@@ -2,20 +2,22 @@
 import Layout from '../layouts/Layout.astro';
 
 const channels = [
-  { name: 'TikTok @jeremykresky965', token: 'Valid', connected: 'Connected' },
-  { name: 'Facebook Creek Road Financials', token: 'Expired', connected: 'Needs reconnect' },
-  {
-    name: 'Facebook Jeremy Kresky - Mortgage Powered Financial Group',
-    token: 'Expired',
-    connected: 'Needs reconnect',
-  },
-  { name: 'Instagram creek_roadfinancial', token: 'Expired', connected: 'Needs reconnect' },
+  { name: 'YouTube Jeremy Kresky', token: 'Valid', connected: 'Read' },
+  { name: 'TikTok @jeremykresky965', token: 'Valid', connected: 'Read' },
+  { name: 'LinkedIn Creek Road Financial Inc.', token: 'Valid', connected: 'Read' },
+  { name: 'LinkedIn Jeremy Kresky', token: 'Valid', connected: 'Posts only. No engagement numbers' },
+  { name: 'X @starfirekresky', token: 'Valid', connected: 'Metrics sync is off' },
+  { name: 'Snapchat Jeremy Kresky', token: 'Valid', connected: 'No reading yet' },
+  { name: 'Facebook page Jeremy Kresky - Mortgage Powered Financial Group', token: 'Valid', connected: 'Read' },
+  { name: 'Instagram kreskys_collectables', token: 'Valid', connected: 'No posts in this window' },
+  { name: 'Instagram creek_roadfinancial', token: 'Inactive', connected: 'Not read' },
+  { name: 'Second Facebook page, same Mortgage Powered name', token: 'Inactive', connected: 'Not read' },
 ];
 ---
 
 <Layout
   title="Social dashboard"
-  description="Connection status for Jeremy Kresky’s social accounts, and the Grok Bot step for a personal Facebook post."
+  description="What is getting engagement on Jeremy Kresky’s connected accounts, and post ideas from public competitor posts."
   robots="noindex, nofollow"
 >
   <section class="page-hero">
@@ -23,8 +25,8 @@ const channels = [
       <p class="eyebrow">Social</p>
       <h1>Social dashboard</h1>
       <p class="lead">
-        Last check on 1 Dec 2026, about 2:08 PM Toronto. This screen does not connect accounts and
-        does not publish.
+        Read on 1 Dec 2026, about 4:11 PM Toronto, for 2 Nov through 1 Dec. This screen does not
+        publish and does not include a personal Facebook profile.
       </p>
     </div>
   </section>
@@ -52,6 +54,66 @@ const channels = [
           }
         </tbody>
       </table>
+
+      <div class="read">
+        <h2>What’s working</h2>
+        <p>
+          Short videos are the only posts with measured attention. Keep giving the audience that
+          format: one local business-financing question, or a short checklist.
+        </p>
+        <ul>
+          <li>
+            The commercial mortgage checklist video is the one people watched. YouTube recorded 57
+            views. On the Facebook page Jeremy Kresky - Mortgage Powered Financial Group it had 28
+            impressions, reached 20 people, and had 7 video views. No likes or comments.
+          </li>
+          <li>
+            The only clicks were on the Creek Road Financial Inc. LinkedIn video, “Buying the
+            building your business runs out of?” It had 22 impressions, reached 11 people, and 3
+            clicks. No likes or comments.
+          </li>
+        </ul>
+        <p>
+          Personal LinkedIn text posts were not measured. TikTok’s two posts were checked and came
+          back at zero. X has metrics sync turned off. Snapchat has no reading yet. Instagram
+          kreskys_collectables had no posts in this window. There is no useful posting time yet: the
+          only hour with three measured posts averaged no engagements.
+        </p>
+      </div>
+
+      <div class="read">
+        <h2>Post ideas</h2>
+        <p>
+          From public posts only. Nothing was posted or messaged, and no competitor account was
+          signed into.
+        </p>
+        <ol>
+          <li>
+            Film a short visit with a Kingsville grower or shop owner and one financing question.
+            UCC Mortgage Co’s public reels with DC Farms in Kingsville drew about 1,000 to 3,900
+            views and 41 to 88 likes. Their own rate and market graphics sat at 0 to 6 likes. Your
+            “buying the building” video is the only post of yours that got clicks.
+          </li>
+          <li>
+            Cut the commercial mortgage checklist into another short video, with Windsor-Essex in
+            the first line. That is the video that got the YouTube views and the Facebook page
+            impressions.
+          </li>
+          <li>
+            A three-question renewal or penalty video: what it costs to break, whether it can move
+            with you, and how much you can prepay. Team Zanet, who cover Tecumseh, Leamington, and
+            the rest of Windsor-Essex, posted that kind of checklist through late November. Their
+            public likes stayed at 0 to 2 and there were no comments, so this is a topic they
+            repeat, not a proven winner. Put it in a short video.
+          </li>
+        </ol>
+        <p>
+          Could not read: Dominion Lending Centre Kingsville (Castle Mortgage &amp; Financial Group,
+          listed at 208 Applewood Rd) has no public social feed I could open. Brett Renaud (Mortgage
+          Architects, Windsor) only showed public Instagram posts from 2021. Team Zanet and UCC
+          Facebook pages exist, and their Facebook engagement counts were not read.
+        </p>
+      </div>
 
       <div class="personal-post">
         <h2>Personal Facebook</h2>
@@ -121,8 +183,24 @@ const channels = [
     color: var(--mpfg-blue-deep);
   }
 
+  .read,
+  .personal-post {
+    margin-top: 2.5rem;
+  }
+
+  .read h2,
   .personal-post h2 {
     margin-bottom: 0.5rem;
+  }
+
+  .read ul,
+  .read ol {
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .read li + li {
+    margin-top: 0.65rem;
   }
 
   .post-note {
