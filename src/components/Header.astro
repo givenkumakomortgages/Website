@@ -4,20 +4,11 @@ import { site, nav, complianceLine } from '../data/site';
 const pathname = Astro.url.pathname;
 ---
 
-<div class="compliance-bar">
-  <div class="wrap compliance-inner">
-    <p>{complianceLine()}</p>
-    <a href={site.agent.fsraProfileUrl} rel="noopener noreferrer" target="_blank"
-      >Verify licences on FSRA</a
-    >
-  </div>
-</div>
-
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label={`${site.agent.licensedName} home`}>
       <span class="brand-name">{site.agent.licensedName}</span>
-      <span class="brand-meta">{site.agent.approvedTitle} · {site.brokerage.shortName}</span>
+      <span class="brand-meta">Residential mortgages · Windsor</span>
     </a>
 
     <button
@@ -55,22 +46,32 @@ const pathname = Astro.url.pathname;
         }
       </ul>
       <a
-        class="btn btn-gold header-cta"
+        class="btn btn-line header-cta"
         href={site.bookingUrl}
         rel="noopener noreferrer"
-        target="_blank">Book a Meeting</a
+        target="_blank">Book a meeting</a
       >
     </nav>
   </div>
 </header>
 
+<div class="compliance-bar">
+  <div class="wrap compliance-inner">
+    <p>{complianceLine()}</p>
+    <a href={site.agent.fsraProfileUrl} rel="noopener noreferrer" target="_blank"
+      >Verify licences on FSRA</a
+    >
+  </div>
+</div>
+
 <style>
   .compliance-bar {
-    background: var(--mpfg-blue-deep);
-    color: rgba(255, 255, 255, 0.88);
-    font-family: var(--font-display);
+    background: var(--cream-deep);
+    color: var(--ink-muted);
+    font-family: var(--font-body);
     font-size: 0.72rem;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid var(--line);
   }
 
   .compliance-inner {
@@ -87,21 +88,20 @@ const pathname = Astro.url.pathname;
   }
 
   .compliance-bar a {
-    color: var(--mpfg-gold);
+    color: var(--burgundy);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .compliance-bar a:hover {
-    color: #fff;
+    color: var(--ink);
   }
 
   .site-header {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(247, 245, 239, 0.92);
-    backdrop-filter: blur(12px);
+    background: var(--cream);
     border-bottom: 1px solid var(--line);
   }
 
@@ -127,19 +127,19 @@ const pathname = Astro.url.pathname;
 
   .brand-name {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.15rem;
-    color: var(--mpfg-blue-deep);
+    font-weight: 560;
+    font-size: 1.45rem;
+    color: var(--burgundy);
     letter-spacing: -0.02em;
   }
 
   .brand-meta {
-    font-family: var(--font-display);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--mpfg-blue-soft);
+    color: var(--ink-muted);
   }
 
   .primary-nav {
@@ -157,12 +157,28 @@ const pathname = Astro.url.pathname;
   }
 
   .primary-nav a {
-    font-family: var(--font-display);
-    font-size: 0.84rem;
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--ink);
     text-decoration: none;
-    padding: 0.45rem 0.5rem;
+    padding: 0.45rem 0.45rem;
+  }
+
+  .btn-line {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid rgba(36, 28, 24, 0.45);
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .btn-line:hover {
+    background: var(--ink);
+    color: var(--cream);
   }
 
   .primary-nav a[aria-current='page'],
@@ -170,10 +186,12 @@ const pathname = Astro.url.pathname;
     color: var(--mpfg-blue);
   }
 
-  .header-cta {
-    min-height: 2.6rem;
-    padding: 0.55rem 1.05rem;
-    font-size: 0.82rem;
+  .primary-nav a.header-cta {
+    min-height: 2.55rem;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+    text-transform: none;
     white-space: nowrap;
   }
 
@@ -198,7 +216,7 @@ const pathname = Astro.url.pathname;
     border-radius: 2px;
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1180px) {
     .nav-toggle {
       display: flex;
     }
