@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Static build for CanSpace (Apache). Upload the contents of dist/ to public_html.
+// Static Astro site deployed on Vercel. Canonical URL: https://givenmortgages.ca.
 export default defineConfig({
   site: 'https://givenmortgages.ca',
   trailingSlash: 'always',

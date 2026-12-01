@@ -21,7 +21,7 @@ import { site } from '../../data/site';
 
   <section class="section">
     <div class="wrap calc-grid">
-      <form id="afford-form" class="calc-form">
+      <form id="afford-form" class="calc-form" novalidate>
         <label>
           Gross household income (per year)
           <input name="income" type="number" inputmode="decimal" min="0" step="1000" value="120000" required />
@@ -96,6 +96,8 @@ import { site } from '../../data/site';
     if (values.some((value) => !Number.isFinite(value) || value < 0) || rate > 20 || years < 1 || years > 30 || income <= 0) {
       error.hidden = false;
       error.textContent = 'Check the amounts. Income has to be above zero, the rate has to be 0–20%, and the amortization 1–30 years.';
+      price.textContent = '—';
+      detail.textContent = '';
       return;
     }
 

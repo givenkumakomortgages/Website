@@ -10,8 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "package:canspace": "npm run build && rm -f givenmortgages-canspace.zip && (cd dist && zip -r -q ../givenmortgages-canspace.zip .)"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

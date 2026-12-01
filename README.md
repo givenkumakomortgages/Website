@@ -18,36 +18,15 @@ npm run build
 npm run preview
 ```
 
-The build is static HTML in `dist/`. CanSpace does not need Node.js to serve it.
+The build is static HTML in `dist/`.
 
-## Publish on CanSpace
+## Publish
 
-`givenmortgages.ca` uses CanSpace nameservers. Until the hosting account’s document root is replaced, the domain shows CanSpace’s “domain registered” page.
+Production hosting is the existing Vercel project [given-s-heros/website](https://vercel.com/given-s-heros/website). Pushes to `main` deploy when that project is connected to [github.com/givenkumakomortgages/Website](https://github.com/givenkumakomortgages/Website).
 
-1. In cPanel, confirm the document root for `givenmortgages.ca` (often `public_html`, or a folder such as `public_html/givenmortgages.ca` for an addon domain).
-2. Build locally and zip the **contents** of `dist/` (not the folder itself):
+Attach `givenmortgages.ca` in the project domain settings: [vercel.com/given-s-heros/website/settings/domains](https://vercel.com/given-s-heros/website/settings/domains). Point `www` at the apex from that same page.
 
-   ```bash
-   npm run package:canspace
-   ```
-
-3. In cPanel File Manager, open the document root, upload `givenmortgages-canspace.zip`, and extract it so `index.html` sits in that root.
-4. Visit `https://givenmortgages.ca/` and a nested page such as `https://givenmortgages.ca/about/`.
-
-`public/.htaccess` is included in the build. It sends `www` and plain HTTP to `https://givenmortgages.ca`.
-
-### Automatic upload
-
-`.github/workflows/deploy-canspace.yml` uploads `dist/` when these repository secrets exist:
-
-| Secret | Example |
-| --- | --- |
-| `CANSPACE_FTP_SERVER` | hostname from cPanel → FTP Accounts |
-| `CANSPACE_FTP_USERNAME` | FTP user |
-| `CANSPACE_FTP_PASSWORD` | FTP password |
-| `CANSPACE_FTP_DIR` | `/public_html/` or the addon-domain folder. If the FTP account is already jailed to the document root, use `/` |
-
-The workflow runs on pushes to `main` and from the Actions tab. Without the password secret it builds and skips the upload.
+The domain registration stays at CanSpace. Add the DNS records Vercel shows on that domains page to the CanSpace DNS zone for `givenmortgages.ca`.
 
 ## Contact details used on the site
 
