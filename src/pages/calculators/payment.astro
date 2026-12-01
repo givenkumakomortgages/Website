@@ -21,7 +21,7 @@ import { site } from '../../data/site';
 
   <section class="section">
     <div class="wrap calc-grid">
-      <form id="payment-form" class="calc-form">
+      <form id="payment-form" class="calc-form" novalidate>
         <label>
           Mortgage amount
           <input name="principal" type="number" inputmode="decimal" min="1000" step="1000" value="400000" required />
@@ -60,7 +60,7 @@ import { site } from '../../data/site';
     </div>
     <div class="wrap">
       <p class="note">
-        This is not a quote from a lender and not a commitment from {site.agent.licensedName} or {site.brokerage.authorizedName} Your contract rate, payment frequency, and approval are set by the lender.
+        This is not a quote from a lender and not a commitment from {site.agent.licensedName} or {site.brokerage.authorizedName}. Your contract rate, payment frequency, and approval are set by the lender.
       </p>
     </div>
   </section>
@@ -93,6 +93,10 @@ import { site } from '../../data/site';
     if (!Number.isFinite(principal) || principal < 1000 || !Number.isFinite(rate) || rate < 0 || rate > 20 || !Number.isFinite(years) || years < 1 || years > 30) {
       error.hidden = false;
       error.textContent = 'Enter a mortgage of at least $1,000, a rate from 0 to 20%, and an amortization from 1 to 30 years.';
+      monthly.textContent = '—';
+      detail.textContent = '';
+      tbody.replaceChildren();
+      table.hidden = true;
       return;
     }
 
