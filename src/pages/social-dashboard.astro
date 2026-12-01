@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const channels = [
+  { name: 'TikTok @jeremykresky965', token: 'Valid', connected: 'Connected' },
+  { name: 'Facebook Creek Road Financials', token: 'Expired', connected: 'Needs reconnect' },
+  {
+    name: 'Facebook Jeremy Kresky - Mortgage Powered Financial Group',
+    token: 'Expired',
+    connected: 'Needs reconnect',
+  },
+  { name: 'Instagram creek_roadfinancial', token: 'Expired', connected: 'Needs reconnect' },
+];
+---
+
+<Layout
+  title="Social dashboard"
+  description="Connection status for Jeremy Kresky’s social accounts, and the Grok Bot step for a personal Facebook post."
+  robots="noindex, nofollow"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Social</p>
+      <h1>Social dashboard</h1>
+      <p class="lead">
+        Last check on 1 Dec 2026, about 2:08 PM Toronto. This screen does not connect accounts and
+        does not publish.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Channels</h2>
+      <table class="channel-table">
+        <thead>
+          <tr>
+            <th scope="col">Channel</th>
+            <th scope="col">Token</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            channels.map((channel) => (
+              <tr>
+                <td>{channel.name}</td>
+                <td>{channel.token}</td>
+                <td>{channel.connected}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <div class="personal-post">
+        <h2>Personal Facebook</h2>
+        <p>
+          Bulkpublish can reach the two Facebook Pages above. It cannot reach a personal Facebook
+          profile.
+        </p>
+        <button
+          class="btn btn-navy"
+          type="button"
+          id="grok-personal-post"
+          aria-expanded="false"
+          aria-controls="grok-personal-post-note"
+        >
+          Use Grok to post to personal page
+        </button>
+        <div id="grok-personal-post-note" class="post-note" hidden>
+          <p>
+            This does not post. A post to your personal Facebook goes through the Grok Bot computer
+            session. That is the only path that can reach your personal Facebook.
+          </p>
+          <ol>
+            <li>Open the Grok Bot computer.</li>
+            <li>Take control if Facebook asks you to sign in.</li>
+            <li>Tell the bot to continue.</li>
+          </ol>
+          <p>No password is collected on this page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const button = document.querySelector('#grok-personal-post');
+  const note = document.querySelector('#grok-personal-post-note');
+
+  if (button instanceof HTMLButtonElement && note instanceof HTMLElement) {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', open ? 'false' : 'true');
+      note.hidden = open;
+    });
+  }
+</script>
+
+<style>
+  .channel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 2.5rem;
+  }
+
+  .channel-table th,
+  .channel-table td {
+    text-align: left;
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .channel-table th {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mpfg-blue-deep);
+  }
+
+  .personal-post h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .post-note {
+    margin-top: 1.25rem;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+  }
+
+  .post-note ol {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .post-note li + li {
+    margin-top: 0.35rem;
+  }
+</style>

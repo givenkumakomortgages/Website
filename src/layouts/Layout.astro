@@ -8,12 +8,14 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  robots?: string;
 }
 
 const {
   title,
   description,
   ogImage = `${site.siteUrl}${site.agent.portrait}`,
+  robots,
 } = Astro.props;
 
 const fullTitle = title.includes(site.agent.licensedName)
@@ -63,6 +65,7 @@ const jsonLd = {
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
     <meta name="author" content={`${site.agent.licensedName}, ${site.agent.approvedTitle}`} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
