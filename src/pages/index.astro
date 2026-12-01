@@ -93,8 +93,9 @@ const posts = (await getPublishedPosts()).slice(0, 3);
         <span class="sub-line">Residential mortgages for homeowners in Windsor-Essex</span>
       </h1>
       <p class="hero-lead reveal reveal-delay-2">
-        Clear guidance for purchases, renewals, refinances, and home equity — arranged through {site.brokerage.authorizedName} {site.quote}
+        Clear guidance for purchases, renewals, refinances, and home equity — arranged through {site.brokerage.authorizedName}
       </p>
+      <p class="hero-quote reveal reveal-delay-2">“{site.quote}”</p>
       <div class="cta-row reveal reveal-delay-3">
         <a class="btn btn-gold" href={site.bookingUrl} rel="noopener noreferrer" target="_blank"
           >Book a Meeting</a
@@ -311,6 +312,13 @@ const posts = (await getPublishedPosts()).slice(0, 3);
     font-size: 1.12rem;
     max-width: 40rem;
     margin-top: 1.1rem;
+  }
+
+  .hero-quote {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--mpfg-gold);
   }
 
   .hero-compliance {
